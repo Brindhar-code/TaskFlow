@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Project Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN / REGISTER -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <h1>TaskFlow</h1>
+            <p>Organize work. Achieve more.</p>
+
+            <div class="auth-tabs">
+                <button type="button" id="loginTab" class="active">Login</button>
+                <button type="button" id="registerTab">Register</button>
+            </div>
+
+            <form id="authForm">
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    hidden
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit" id="authSubmit">Login</button>
+            </form>
+
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <div class="app-container" id="appContainer" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>TaskFlow</h2>
+
+            <nav>
+                <button
+                    type="button"
+                    class="nav-btn active"
+                    data-page="dashboard">
+                    Dashboard
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-btn"
+                    data-page="projects">
+                    Projects
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-btn"
+                    data-page="tasks">
+                    My Tasks
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-btn"
+                    data-page="settings">
+                    Settings
+                </button>
+            </nav>
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="welcomeText">Welcome back!</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button
+                        type="button"
+                        id="createProjectBtn"
+                        class="primary-btn">
+                        + New Project
+                    </button>
+
+                    <button
+                        type="button"
+                        id="createTaskBtn"
+                        class="primary-btn"
+                        hidden>
+                        + New Task
+                    </button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD PAGE -->
+            <section
+                class="page-section"
+                id="dashboardPage">
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Projects</span>
+                        <h2 id="totalProjects">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Total Tasks</span>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Completed</span>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+                </div>
+
+                <section class="content-section">
+                    <div class="section-heading">
+                        <h2>Welcome to TaskFlow</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>
+                            Manage your projects, organize tasks,
+                            track progress, and collaborate through comments.
+                        </p>
+
+                        <p>
+                            Use the sidebar to navigate between
+                            Dashboard, Projects, My Tasks, and Settings.
+                        </p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- PROJECTS PAGE -->
+            <section
+                class="page-section content-section"
+                id="projectsPage"
+                hidden>
+
+                <div class="section-heading">
+                    <h2>My Projects</h2>
+                </div>
+
+                <div id="projectList" class="project-grid"></div>
+            </section>
+
+            <!-- TASKS PAGE -->
+            <section
+                class="page-section content-section"
+                id="tasksPage"
+                hidden>
+
+                <div class="section-heading">
+                    <h2>My Task Board</h2>
+                </div>
+
+                <div class="task-board">
+
+                    <div class="task-column">
+                        <h3>To Do</h3>
+                        <div id="todoTasks" class="task-list"></div>
+                    </div>
+
+                    <div class="task-column">
+                        <h3>In Progress</h3>
+                        <div id="progressTasks" class="task-list"></div>
+                    </div>
+
+                    <div class="task-column">
+                        <h3>Completed</h3>
+                        <div id="doneTasks" class="task-list"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SETTINGS PAGE -->
+            <section
+                class="page-section content-section"
+                id="settingsPage"
+                hidden>
+
+                <div class="section-heading">
+                    <h2>Account Settings</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>My Profile</h3>
+
+                    <p id="settingsName">Name: -</p>
+                    <p id="settingsEmail">Email: -</p>
+
+                    <p>
+                        Your TaskFlow account helps you manage
+                        your projects and tasks.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- CREATE PROJECT MODAL -->
+    <div class="modal" id="projectModal" hidden>
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="close-btn"
+                id="closeProjectModal">
+                ×
+            </button>
+
+            <h2>Create Project</h2>
+
+            <form id="projectForm">
+                <input
+                    type="text"
+                    id="projectName"
+                    placeholder="Project Name"
+                    required
+                >
+
+                <textarea
+                    id="projectDescription"
+                    placeholder="Project Description">
+                </textarea>
+
+                <input type="date" id="projectDeadline">
+
+                <button type="submit" class="primary-btn">
+                    Create Project
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CREATE TASK MODAL -->
+    <div class="modal" id="taskModal" hidden>
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="close-btn"
+                id="closeTaskModal">
+                ×
+            </button>
+
+            <h2>Create Task</h2>
+
+            <form id="taskForm">
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Task Title"
+                    required
+                >
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Task Description">
+                </textarea>
+
+                <select id="taskProject" required>
+                    <option value="">Select Project</option>
+                </select>
+
+                <select id="taskPriority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <input type="date" id="taskDeadline">
+
+                <button type="submit" class="primary-btn">
+                    Create Task
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
